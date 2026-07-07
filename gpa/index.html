@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPA Calculator - Electrical Engineering</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{background:#f4f6f9;padding:30px}
+.container{max-width:1100px;margin:auto;background:#fff;padding:24px;border-radius:10px;box-shadow:0 0 10px #ccc}
+h1,.program,.result{text-align:center}.program{font-weight:bold;margin:10px 0 20px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:8px;text-align:center}
+th{background:#036;color:#fff}tr:nth-child(even){background:#f7f7f7}
+.tooltip{display:none;border:1px solid #ccc;padding:15px;margin:10px 0;background:#fafafa}
+.info{display:inline-block;background:#05b;color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;cursor:pointer}
+.buttons{text-align:center;margin-top:20px}button{padding:10px 20px;margin:5px}.note{background:#fff3cd;padding:10px;margin:15px 0}
+</style></head><body><div class="container">
+<h1>GPA Calculator</h1><div class="program">Electrical Engineering</div>
+<div style="text-align:center"><div class="info" onclick="t()">i</div></div>
+<div id="tip" class="tooltip"><b>Ilia GPA:</b> GPA = Σ(GP×Credits)/Σ(Credits). E=1.0 GP, F=0.0 GP, A+=4.0 GP. Final GPA rounded to one decimal.</div>
+<table id="coursesTable"><thead><tr><th>Course</th><th>Credit</th><th>Grade</th><th>Passed</th></tr></thead><tbody>
+<tr><td>Academic Writing</td><td>6</td><td>100</td><td>Yes</td></tr>
+<tr><td>Calculus I</td><td>6</td><td>95</td><td>Yes</td></tr>
+<tr><td>Physics I</td><td>6</td><td>92</td><td>Yes</td></tr>
+<tr><td>Programming Fundamentals</td><td>6</td><td>89</td><td>Yes</td></tr>
+<tr><td>Linear Algebra</td><td>6</td><td>84</td><td>Yes</td></tr>
+<tr><td>Engineering Graphics</td><td>6</td><td>90</td><td>Yes</td></tr>
+<tr><td>Electrical Circuits I</td><td>6</td><td>87</td><td>Yes</td></tr>
+<tr><td>Digital Logic</td><td>6</td><td>83</td><td>Yes</td></tr>
+<tr><td>Electromagnetics</td><td>6</td><td>78</td><td>Yes</td></tr>
+<tr><td>Probability and Statistics</td><td>6</td><td>74</td><td>Yes</td></tr>
+<tr><td>Introduction to AI</td><td>6</td><td>70</td><td>No</td></tr>
+<tr><td>Power Electronics</td><td>6</td><td>100</td><td>Yes</td></tr>
+<tr><td>Renewable Energy Systems</td><td>6</td><td>100</td><td>Yes</td></tr>
+<tr><td>Control Systems II</td><td>6</td><td>100</td><td>Yes</td></tr>
+<tr><td>Embedded Systems</td><td>6</td><td>100</td><td>Yes</td></tr>
+<tr><td>Electric Machines II</td><td>6</td><td>100</td><td>Yes</td></tr>
+</tbody></table>
+<div class="note">Calculate with Introduction to AI assumes current score +30 (max 100).</div>
+<div class="buttons"><button onclick="calc()">Calculate</button><button onclick="calcAI()">Calculate with Introduction to AI</button></div>
+<div id="result" class="result">Your GPA will appear here.</div>
+</div>
+<script>
+function t(){let x=document.getElementById('tip');x.style.display=x.style.display==='block'?'none':'block';}
+function GP(s){s=+s;if(s<=50)return 0;if(s<=60)return 1;if(s>=96)return 4;return 1+((s-60)/35)*2.92;}
+function compute(ai){let rows=document.querySelectorAll("#coursesTable tbody tr"),tc=0,tp=0;rows.forEach(r=>{let c=r.cells[0].innerText,cr=+r.cells[1].innerText,g=+r.cells[2].innerText;if(ai&&c==="Introduction to AI")g=Math.min(100,g+30);tc+=cr;tp+=GP(g)*cr;});return (tp/tc).toFixed(1);}
+function calc(){result.innerHTML="Calculated GPA: <b>"+compute(false)+"</b>";}
+function calcAI(){result.innerHTML="Calculated GPA (with AI): <b>"+compute(true)+"</b>";}
+</script></body></html>
